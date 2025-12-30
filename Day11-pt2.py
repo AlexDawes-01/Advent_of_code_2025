@@ -60,4 +60,4 @@ def count_paths(node, seen_a, seen_b):
     return total
 
 answer = count_paths(start, False, False)
-print("Answer:", answer)
+print("Total valid paths:", answer)
