@@ -1,3 +1,4 @@
+import time
 import sys
 sys.setrecursionlimit(20000)
 
@@ -77,7 +78,7 @@ for s in shapes:
     area = sum(bin(r).count("1") for r in vars_list[0][2])
     shape_area.append(area)
 
-# ---- Solver: row-bitmask grid + backtracking ----
+# Recursive backtracking solver
 def solve_recursive(grid, items, idx, W, H, min_item_area):
     if idx == len(items):
         return True
@@ -97,7 +98,6 @@ def solve_recursive(grid, items, idx, W, H, min_item_area):
             c_begin = start_c if r == start_r else 0
             for c in range(c_begin, W - w_var + 1):
                 shift = W - c - w_var
-
                 fits = True
                 for i in range(h_var):
                     if grid[r + i] & (rows_bits[i] << shift):
@@ -105,17 +105,14 @@ def solve_recursive(grid, items, idx, W, H, min_item_area):
                         break
                 if not fits:
                     continue
-
                 for i in range(h_var):
                     grid[r + i] |= (rows_bits[i] << shift)
 
                 items_pos[idx] = (r, c)
                 if solve_recursive(grid, items, idx + 1, W, H, min_item_area):
                     return True
-
                 for i in range(h_var):
                     grid[r + i] ^= (rows_bits[i] << shift)
-
     return False
 
 def solve_problem(W, H, counts):
@@ -140,6 +137,7 @@ def solve_problem(W, H, counts):
 ok = 0
 for W, H, counts in problems:
     if solve_problem(W, H, counts):
-        print("solvable:", (W, H, counts)," Problem Number :", problems.index((W, H, counts))," Solution Number:", ok+1)
+        print("solvable:", (W, H, counts)," Problem Number :", problems.index((W, H, counts))+1," Solution Number:", ok+1)
         ok += 1
+        #time.sleep(0.01)  
 print("solvable:", ok)
